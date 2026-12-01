@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { shouldShowPlayDayTabs } from './ongoing-tabs'
+import { hasSchedule, shouldShowPlayDayTabs } from './ongoing-tabs'
 
 /** The API stores a tournament date as UTC midnight of the chosen calendar day. */
 const dayOf = (date: Date) =>
@@ -33,5 +33,17 @@ describe('shouldShowPlayDayTabs', () => {
 
   it('counts an unplayed fixture as a schedule — the tabs are how you enter results', () => {
     expect(shouldShowPlayDayTabs({ games: [{ team1Points: null }], date: today })).toBe(true)
+  })
+})
+
+// The organiser generates the schedule ahead of the day and must see it straight away — the
+// Rotation tab is the only place a full rotation's fixtures are shown.
+describe('hasSchedule', () => {
+  it('is true once any fixture exists, whatever the date', () => {
+    expect(hasSchedule({ games: [{}] })).toBe(true)
+  })
+
+  it('is false before the schedule is generated', () => {
+    expect(hasSchedule({ games: [] })).toBe(false)
   })
 })

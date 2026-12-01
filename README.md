@@ -141,7 +141,7 @@ the same games twice under a different model:
 | Tab | Shown for | Contents |
 |-----|-----------|----------|
 | **Entrants** | all | The roster: pairs and solo entrants, each with its registration time. |
-| **Rotation** | `fullRotation`, on the play day | Every round's groups, their three fixtures with score entry, the per-player table, and "generate next round". |
+| **Rotation** | `fullRotation`, once a schedule exists | Every round's groups, their three fixtures with score entry, the per-player table, and "generate next round". |
 | **Matches** | the other schemes | The flat fixture list, grouped by round, with score entry. |
 | **Standings** | the other schemes | The team table. |
 | **Bracket** | `groupsPlayoff` | The knockout tree. |
@@ -151,8 +151,10 @@ the same games twice under a different model:
 
 "On the play day" is `shouldShowPlayDayTabs` in
 [`lib/ongoing-tabs.ts`](lib/ongoing-tabs.ts): a schedule has to exist **and** the
-tournament has to be happening today. Before then those two tabs are an empty
-shell, and the useful content is the roster and the rules.
+tournament has to be happening today — before then there are no places to show.
+Rotation is gated only on `hasSchedule`: the organiser generates the schedule ahead
+of the day and needs to see it, and it is the only place a full rotation's fixtures
+appear.
 
 **Full rotation** is the individual format: players register alone, are seeded by
 rating into groups of four, and every player partners every other player in their

@@ -33,7 +33,7 @@ import API from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { isPlayed } from "@/lib/ongoing-standings";
 import { eventMetaLine } from "@/lib/ongoing-date";
-import { shouldShowPlayDayTabs } from "@/lib/ongoing-tabs";
+import { hasSchedule, shouldShowPlayDayTabs } from "@/lib/ongoing-tabs";
 import {
   buildFinishTournamentPrefill,
   countUnplayedGames,
@@ -104,9 +104,8 @@ export default function OngoingEventPage() {
   const visibleTabs = TABS.filter((item) => {
     if (item.key === "config") return canManage;
     if (item.key === "bracket") return hasPlayoffScheme;
-    if (item.key === "rotation" || item.key === "results") {
-      return showPlayDayTabs && (item.key === "results" || isFullRotation);
-    }
+    if (item.key === "rotation") return isFullRotation && Boolean(event && hasSchedule(event));
+    if (item.key === "results") return showPlayDayTabs;
     // The rotation tab carries this scheme's fixtures AND its tables, so the flat match list and the
     // team-based standings table would only show the same games a second time, keyed on teams that
     // do not exist here.
