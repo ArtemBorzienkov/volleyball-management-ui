@@ -184,7 +184,8 @@
       "incompleteSoloPlayer": "Wybierz zawodnika albo usuń pusty wiersz przed zapisem.",
       "soloOnlyLabel": "Tylko zapisy indywidualne",
       "soloOnlyHint": "Pary nie mogą się zapisać — każdy wchodzi sam, a drużyny układasz z puli.",
-      "allowSoloLockedHint": "Włączone są tylko zapisy indywidualne, więc to jedyna droga."
+      "allowSoloLockedHint": "Włączone są tylko zapisy indywidualne, więc to jedyna droga.",
+      "rotationHintBalanced": "Zawodnicy zapisują się pojedynczo; potrzeba dokładnie {{players}}, rozdzielonych według rankingu do równych czwórek"
     },
     "empty": "Nie ma jeszcze turniejów.",
     "teams": "Drużyny",
@@ -279,7 +280,15 @@
       "needRotationPlayers": "Zapisz {{seats}} zawodników, aby wygenerować pierwszą rundę — obecnie {{registered}}.",
       "soloOnlyLockedHint": "Pełna rotacja zapisuje zawodników, nie pary — nie można tego wyłączyć.",
       "rulesTitle": "Zasady pokazywane zawodnikom",
-      "rulesHint": "Odznaczone zasady nie trafiają na zakładkę Zasady."
+      "rulesHint": "Odznaczone zasady nie trafiają na zakładkę Zasady.",
+      "rotationSeeding": "Grupy pierwszej rundy",
+      "rotationSeedingTiered": "Według siły — silna, średnia, słaba",
+      "rotationSeedingBalanced": "Równe grupy — najsilniejsi rozdzieleni po grupach",
+      "rotationSeedingHint": {
+        "tiered": "Najsilniejszych 4 tworzy grupę 1, kolejnych 4 grupę 2 i tak dalej.",
+        "balanced": "Najsilniejsi zawodnicy trafiają po jednym do każdej grupy, potem kolejni i tak dalej — wszystkie grupy są równe. Po pierwszej rundzie grupy są układane od nowa według wyników: silna, średnia, słaba."
+      },
+      "rotationSeedingLocked": "Pierwsza runda jest już wygenerowana — aby to zmienić, wyczyść harmonogram."
     },
     "matchesTab": {
       "round": "Runda",
@@ -368,7 +377,10 @@
       "groupPlain": "Grupa {{number}}",
       "groupStrongest": "Grupa {{number}} — najsilniejsza",
       "groupMiddle": "Grupa {{number}}",
-      "groupWeakest": "Grupa {{number}} — najsłabsza"
+      "groupWeakest": "Grupa {{number}} — najsłabsza",
+      "overall": "Ogółem",
+      "groupShort": "G{{number}}",
+      "balancedHint": "W tej rundzie grupy są równe. Potem wszyscy są klasyfikowani między grupami: miejsca 1–{{size}} tworzą najsilniejszą grupę, kolejne {{size}} następną i tak dalej."
     },
     "entrants": {
       "empty": "Nikt się jeszcze nie zapisał."
@@ -399,7 +411,9 @@
         "step2": "Do pierwszej rundy zawodnicy są rozstawiani według rankingu: najsilniejszych {{groupSize}} tworzy grupę 1, kolejnych {{groupSize}} grupę 2, i tak dalej.",
         "step3": "W grupie każdy gra w parze z każdym dokładnie raz — {{fixtures}} mecze, po których każdy ma własne miejsce w tabeli grupy.",
         "step4": "Gdy wszystkie mecze rundy mają wynik, pierwszych {{movers}} z każdej grupy awansuje wyżej, a ostatnich {{movers}} spada niżej. Najsilniejsza grupa zatrzymuje swoich pierwszych {{movers}}, a najsłabsza swoich ostatnich {{movers}} — dalej nie ma dokąd.",
-        "step5": "Po rundzie {{rounds}} wynikiem jest tabela najsilniejszej grupy: jej zwycięzca wygrywa turniej, a pozostałe grupy zajmują miejsca poniżej."
+        "step5": "Po rundzie {{rounds}} wynikiem jest tabela najsilniejszej grupy: jej zwycięzca wygrywa turniej, a pozostałe grupy zajmują miejsca poniżej.",
+        "step2Balanced": "W pierwszej rundzie grupy są równe: {{groups}} najsilniejszych zawodników trafia po jednym do każdej grupy, potem kolejnych {{groups}} i tak dalej.",
+        "step4Balanced": "Po pierwszej rundzie wszyscy są klasyfikowani między grupami — według miejsca w grupie, potem zwycięstw, potem różnicy punktów — i najlepszych {{groupSize}} tworzy najsilniejszą grupę, kolejnych {{groupSize}} następną i tak dalej. Od tego momentu po każdej rundzie {{movers}} najlepszych w grupie awansuje, a {{movers}} ostatnich spada."
       },
       "servingTitle": "Zagrywka",
       "serving": "Zagrywkę kieruje się do tego samego zawodnika nie więcej niż raz; zagrywka środkiem, między zawodników, nie liczy się."

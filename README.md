@@ -166,6 +166,14 @@ promote/relegate arrows next to each place come from
 [`lib/ongoing-rotation.ts`](lib/ongoing-rotation.ts); the tables themselves are
 computed by the API, so a corrected score reshuffles them on the next refetch.
 
+The organiser chooses how round 1 is formed (`rotationSeeding`, the shared
+[`rotation-seeding-select.tsx`](components/ongoing/rotation-seeding-select.tsx) in the
+create form and Config): **by strength** (strong, middle, weak groups from the start)
+or **equal groups** (the strongest spread one per group). An equal-groups round
+(`isBalanced`) shows plain group names, no arrows, and an **Overall** column with the
+group each player joins next; the Rules tab switches steps 2 and 4 to the matching
+wording (`ruleWordingKey`). The choice locks once round 1 is generated.
+
 **Forming teams from the pool** (solo-only tournaments and any event with a pool):
 "Form teams" opens the API's rating-based suggestion — strongest with weakest —
 as an editable draft. The organiser can swap either slot, remove a pair, add a

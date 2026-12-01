@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isSchemeStep, ruleKeysForScheme, ruleTranslationKey, visibleRuleKeys } from './ongoing-rules'
+import { isSchemeStep, ruleKeysForScheme, ruleTranslationKey, ruleWordingKey, visibleRuleKeys } from './ongoing-rules'
 
 describe('ruleKeysForScheme', () => {
   it('lists a scheme its own steps, then the house rules', () => {
@@ -64,5 +64,20 @@ describe('ruleTranslationKey', () => {
   it('namespaces a key into the locale files', () => {
     expect(ruleTranslationKey('serving')).toBe('ongoing.rules.serving')
     expect(ruleTranslationKey('roundRobin.step1')).toBe('ongoing.rules.roundRobin.step1')
+  })
+})
+
+describe('ruleWordingKey', () => {
+  // The key stays put, so a step the organiser hid stays hidden whichever wording applies.
+  it('uses the balanced wording for how round 1 forms and how round 2 is built', () => {
+    expect(ruleWordingKey('fullRotation.step2', 'balanced')).toBe('ongoing.rules.fullRotation.step2Balanced')
+    expect(ruleWordingKey('fullRotation.step4', 'balanced')).toBe('ongoing.rules.fullRotation.step4Balanced')
+  })
+
+  it('keeps every other rule, and the tiered tournament, on the plain wording', () => {
+    expect(ruleWordingKey('fullRotation.step3', 'balanced')).toBe('ongoing.rules.fullRotation.step3')
+    expect(ruleWordingKey('fullRotation.step2', 'tiered')).toBe('ongoing.rules.fullRotation.step2')
+    expect(ruleWordingKey('serving', 'balanced')).toBe('ongoing.rules.serving')
+    expect(ruleWordingKey('roundRobin.step2', undefined)).toBe('ongoing.rules.roundRobin.step2')
   })
 })

@@ -44,6 +44,7 @@ const buildEvent = (scheme: string, teams: unknown[], soloPlayers: unknown[]): O
       groupCount: scheme === 'fullRotation' ? 2 : 1,
       qualifiersPerGroup: null,
       rotationRounds: 3,
+      rotationSeeding: 'tiered',
       visibility: 'public',
       allowSoloRegistration: true,
     },

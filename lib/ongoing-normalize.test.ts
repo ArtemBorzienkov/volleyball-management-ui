@@ -44,6 +44,23 @@ describe('normalizeOngoingEvent', () => {
     expect(normalizeOngoingEvent(raw).config.courts).toEqual(courts)
   })
 
+  // An API from before the setting only ever built a tiered ladder, with no balanced rounds.
+  it('defaults an older API to tiered seeding and ladder rounds', () => {
+    const raw = older({
+      rotation: {
+        totalRounds: 3,
+        currentRound: 1,
+        isFinished: false,
+        finalStandings: [],
+        rounds: [{ round: 1, isComplete: false, groups: [] }],
+      },
+    })
+    const event = normalizeOngoingEvent(raw)
+
+    expect(event.config.rotationSeeding).toBe('tiered')
+    expect(event.rotation!.rounds[0].isBalanced).toBe(false)
+  })
+
   it('defaults the rotation round count rather than leaving it undefined', () => {
     expect(normalizeOngoingEvent(older()).config.rotationRounds).toBe(3)
   })

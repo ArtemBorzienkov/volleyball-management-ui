@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ROTATION_MOVERS, groupLabelKey, rotationMovement } from './ongoing-rotation'
+import { nextGroupIndex, ROTATION_MOVERS, groupLabelKey, rotationMovement } from './ongoing-rotation'
 
 describe('rotationMovement', () => {
   it('promotes the top two of a group that has one above it', () => {
@@ -67,5 +67,19 @@ describe('groupLabelKey', () => {
 
   it('falls back to a plain label when there is no ladder', () => {
     expect(groupLabelKey(0, 1)).toBe('ongoing.rotation.groupPlain')
+  })
+})
+
+describe('groupLabelKey — balanced round', () => {
+  it('names every group plainly when the groups are equally strong', () => {
+    expect(groupLabelKey(0, 3, true)).toBe('ongoing.rotation.groupPlain')
+    expect(groupLabelKey(2, 3, true)).toBe('ongoing.rotation.groupPlain')
+    expect(groupLabelKey(0, 3)).toBe('ongoing.rotation.groupStrongest')
+  })
+})
+
+describe('nextGroupIndex', () => {
+  it('sends overall places 1–4 to the strongest group, 5–8 to the next, 9–12 to the last', () => {
+    expect([1, 4, 5, 8, 9, 12].map((place) => nextGroupIndex(place))).toEqual([0, 0, 1, 1, 2, 2])
   })
 })

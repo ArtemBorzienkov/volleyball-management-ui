@@ -10,7 +10,8 @@ import { OngoingMatchCard } from "@/components/ongoing/ongoing-match-card";
 import { useToast } from "@/components/ui/toast";
 import { useAuth } from "@/components/providers/auth-provider";
 import { canManageOngoingEvent, canRecordOngoingResult } from "@/lib/ongoing-permissions";
-import { ROTATION_MOVERS, groupLabelKey, rotationMovement } from "@/lib/ongoing-rotation";
+import { ROTATION_MOVERS, groupLabelKey, nextGroupIndex, rotationMovement } from "@/lib/ongoing-rotation";
+import { ROTATION_GROUP_SIZE } from "@/lib/ongoing-permissions";
 import API from "@/lib/api";
 import { cn } from "@/lib/utils";
 import type { OngoingEvent, OngoingRotationGroup, OngoingRotationRound } from "@/lib/types";
@@ -157,6 +158,12 @@ function RotationRoundSection({ event, round, isCurrent, isLastRound, canEdit }:
         )}
       </div>
 
+      {round.isBalanced && (
+        <p className="text-xs text-muted-foreground" suppressHydrationWarning>
+          {t("ongoing.rotation.balancedHint", { size: ROTATION_GROUP_SIZE })}
+        </p>
+      )}
+
       <div className="grid gap-4 lg:grid-cols-2">
         {round.groups.map((group) => (
           <RotationGroupCard
@@ -165,7 +172,8 @@ function RotationRoundSection({ event, round, isCurrent, isLastRound, canEdit }:
             round={round}
             group={group}
             groupCount={round.groups.length}
-            showMovement={round.isComplete && !isLastRound}
+            showMovement={round.isComplete && !isLastRound && !round.isBalanced}
+            showNextGroup={round.isComplete && !isLastRound && round.isBalanced}
             canEdit={canEdit && isCurrent}
           />
         ))}
@@ -180,6 +188,8 @@ interface RotationGroupCardProps {
   group: OngoingRotationGroup;
   groupCount: number;
   showMovement: boolean;
+  /** A finished balanced round: where each player goes next, by overall place. */
+  showNextGroup: boolean;
   canEdit: boolean;
 }
 
@@ -189,6 +199,7 @@ function RotationGroupCard({
   group,
   groupCount,
   showMovement,
+  showNextGroup,
   canEdit,
 }: RotationGroupCardProps) {
   const { t } = useTranslation();
@@ -201,7 +212,7 @@ function RotationGroupCard({
     <Card>
       <CardContent className="flex flex-col gap-3 p-4">
         <h4 className="text-sm font-medium" suppressHydrationWarning>
-          {t(groupLabelKey(group.groupIndex, groupCount), { number: group.groupIndex + 1 })}
+          {t(groupLabelKey(group.groupIndex, groupCount, round.isBalanced), { number: group.groupIndex + 1 })}
         </h4>
 
         <table className="w-full text-left text-xs">
@@ -217,6 +228,11 @@ function RotationGroupCard({
               <th className="py-1 text-right font-medium" suppressHydrationWarning>
                 {t("ongoing.rotation.diff")}
               </th>
+              {round.isBalanced && (
+                <th className="py-1 pl-2 text-right font-medium" suppressHydrationWarning>
+                  {t("ongoing.rotation.overall")}
+                </th>
+              )}
             </tr>
           </thead>
           <tbody>
@@ -238,6 +254,16 @@ function RotationGroupCard({
                   <td className="py-1 text-right tabular-nums">
                     {row.pointsDiff > 0 ? `+${row.pointsDiff}` : row.pointsDiff}
                   </td>
+                  {round.isBalanced && (
+                    <td className="py-1 pl-2 text-right tabular-nums" suppressHydrationWarning>
+                      {row.overallPlace ?? "—"}
+                      {showNextGroup && row.overallPlace !== undefined && (
+                        <span className="ml-1 text-muted-foreground">
+                          → {t("ongoing.rotation.groupShort", { number: nextGroupIndex(row.overallPlace) + 1 })}
+                        </span>
+                      )}
+                    </td>
+                  )}
                 </tr>
               );
             })}

@@ -9,9 +9,10 @@ import { Input } from "@/components/ui/input";
 import { SelectInput } from "@/components/ui/select-input";
 import API from "@/lib/api";
 import { cn } from "@/lib/utils";
-import type { OngoingEvent, Player } from "@/lib/types";
+import type { OngoingEvent, Player, RotationSeeding } from "@/lib/types";
+import { RotationSeedingSelect } from "@/components/ongoing/rotation-seeding-select";
 import { OngoingRosterSection, rosterSignature } from "@/components/ongoing/ongoing-roster-section";
-import { isSchemeStep, ruleKeysForScheme, ruleTranslationKey } from "@/lib/ongoing-rules";
+import { isSchemeStep, ruleKeysForScheme, ruleTranslationKey, ruleWordingKey } from "@/lib/ongoing-rules";
 import { CourtListEditor } from "@/components/ongoing/court-list-editor";
 import {
   courtListProblem,
@@ -60,6 +61,7 @@ export function OngoingConfigTab({ event }: OngoingConfigTabProps) {
   // Kept as strings so the fields can be blank while typing; seeded once here, never resynced.
   const [groupCount, setGroupCount] = useState(String(event.config.groupCount));
   const [rotationRounds, setRotationRounds] = useState(String(event.config.rotationRounds));
+  const [rotationSeeding, setRotationSeeding] = useState<RotationSeeding>(event.config.rotationSeeding);
   const [qualifiersPerGroup, setQualifiersPerGroup] = useState(
     event.config.qualifiersPerGroup != null ? String(event.config.qualifiersPerGroup) : "",
   );
@@ -136,6 +138,7 @@ export function OngoingConfigTab({ event }: OngoingConfigTabProps) {
         // Meaningless for roundRobin — the server forces null anyway, but send null rather than a stale number.
         qualifiersPerGroup: isGroupsPlayoff ? qualifiersPerGroupValue : null,
         rotationRounds: rotationRoundsValue,
+        rotationSeeding,
       }),
     onSuccess: invalidate,
   });
@@ -254,6 +257,13 @@ export function OngoingConfigTab({ event }: OngoingConfigTabProps) {
                 ]}
               />
 
+              {/* Round 1 is already built one way once generated; the API refuses a change then. */}
+              <RotationSeedingSelect
+                value={rotationSeeding}
+                onChange={setRotationSeeding}
+                disabled={Boolean(event.rotation?.currentRound)}
+              />
+
               <label className="flex flex-col gap-1 text-sm">
                 <span className="text-muted-foreground" suppressHydrationWarning>
                   {t("ongoing.config.rotationRounds")}
@@ -334,7 +344,7 @@ export function OngoingConfigTab({ event }: OngoingConfigTabProps) {
                 />
                 <span className="text-muted-foreground" suppressHydrationWarning>
                   {isSchemeStep(key)
-                    ? t(ruleTranslationKey(key), ruleValues)
+                    ? t(ruleWordingKey(key, isFullRotation ? rotationSeeding : undefined), ruleValues)
                     : t(`${ruleTranslationKey(key)}Title`)}
                 </span>
               </label>
@@ -365,7 +375,8 @@ export function OngoingConfigTab({ event }: OngoingConfigTabProps) {
             scheme === event.config.scheme &&
             groupCountValue === event.config.groupCount &&
             (isGroupsPlayoff ? qualifiersPerGroupValue : null) === event.config.qualifiersPerGroup &&
-            rotationRoundsValue === event.config.rotationRounds && (
+            rotationRoundsValue === event.config.rotationRounds &&
+            rotationSeeding === event.config.rotationSeeding && (
               <p className="text-sm text-green-700 dark:text-green-400" suppressHydrationWarning>
                 {t("ongoing.config.saved")}
               </p>

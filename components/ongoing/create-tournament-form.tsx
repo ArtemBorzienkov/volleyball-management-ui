@@ -19,7 +19,8 @@ import { useToast } from "@/components/ui/toast";
 import { useAuth } from "@/components/providers/auth-provider";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import API from "@/lib/api";
-import type { Player } from "@/lib/types";
+import type { Player, RotationSeeding } from "@/lib/types";
+import { RotationSeedingSelect } from "@/components/ongoing/rotation-seeding-select";
 
 interface CreatedOngoingEvent {
   id: string;
@@ -46,6 +47,7 @@ export function CreateTournamentForm({ onCreated }: CreateTournamentFormProps) {
   const [groupCount, setGroupCount] = useState("2");
   const [qualifiersPerGroup, setQualifiersPerGroup] = useState("2");
   const [rotationRounds, setRotationRounds] = useState("3");
+  const [rotationSeeding, setRotationSeeding] = useState<RotationSeeding>("tiered");
   const [allowSoloRegistration, setAllowSoloRegistration] = useState(false);
   const [soloOnlyRegistration, setSoloOnlyRegistration] = useState(false);
   const [teams, setTeams] = useState<TeamDraft[]>([]);
@@ -94,6 +96,7 @@ export function CreateTournamentForm({ onCreated }: CreateTournamentFormProps) {
       if (isFullRotation) {
         body.groupCount = Number(groupCount);
         body.rotationRounds = rotationRounds.trim() === "" ? 3 : Number(rotationRounds);
+        body.rotationSeeding = rotationSeeding;
         // Forced by the API too; sending it keeps the created event's config predictable.
         body.allowSoloRegistration = true;
       } else {
@@ -304,9 +307,13 @@ export function CreateTournamentForm({ onCreated }: CreateTournamentFormProps) {
           )}
         </div>
 
+        {isFullRotation && <RotationSeedingSelect value={rotationSeeding} onChange={setRotationSeeding} />}
+
         {isFullRotation && (
           <p className="text-xs text-muted-foreground" suppressHydrationWarning>
-            {t("ongoing.create.rotationHint", { players: Number(groupCount) * 4 })}
+            {t(rotationSeeding === "balanced" ? "ongoing.create.rotationHintBalanced" : "ongoing.create.rotationHint", {
+              players: Number(groupCount) * 4,
+            })}
           </p>
         )}
 

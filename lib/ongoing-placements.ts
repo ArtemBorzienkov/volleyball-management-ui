@@ -127,11 +127,15 @@ export function computeRotationPlacements(event: OngoingEvent): PlayerPlacement[
   );
   if (!latest) return [];
 
-  return latest.groups
-    .slice()
-    .sort((one, two) => one.groupIndex - two.groupIndex)
-    .flatMap((group) => group.standings)
-    .map((row, index) => ({ player: row.player, place: index + 1 }));
+  // A balanced round has no strongest group; its order across groups is the API's overall place.
+  const rows = latest.isBalanced
+    ? latest.groups.flatMap((group) => group.standings).sort((one, two) => (one.overallPlace ?? 0) - (two.overallPlace ?? 0))
+    : latest.groups
+        .slice()
+        .sort((one, two) => one.groupIndex - two.groupIndex)
+        .flatMap((group) => group.standings);
+
+  return rows.map((row, index) => ({ player: row.player, place: index + 1 }));
 }
 
 // Final placements for a completed OngoingEvent, keyed by place (as a string) to the player ids of

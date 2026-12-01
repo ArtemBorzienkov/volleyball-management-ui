@@ -184,7 +184,8 @@
       "incompleteSoloPlayer": "Pick a player or remove the empty row before saving.",
       "soloOnlyLabel": "Solo registration only",
       "soloOnlyHint": "Pairs cannot register — everyone enters alone and you build the teams from the pool.",
-      "allowSoloLockedHint": "Solo-only registration is on, so this is the only way in."
+      "allowSoloLockedHint": "Solo-only registration is on, so this is the only way in.",
+      "rotationHintBalanced": "Players register alone; exactly {{players}} are needed, spread into equal groups of four by rating"
     },
     "empty": "No tournaments yet.",
     "teams": "Teams",
@@ -279,7 +280,15 @@
       "needRotationPlayers": "Register {{seats}} players to generate the first round — {{registered}} so far.",
       "soloOnlyLockedHint": "Full rotation registers players, not pairs — this cannot be turned off.",
       "rulesTitle": "Rules shown to players",
-      "rulesHint": "Unticked rules are left off the Rules tab."
+      "rulesHint": "Unticked rules are left off the Rules tab.",
+      "rotationSeeding": "First round groups",
+      "rotationSeedingTiered": "By strength — strong, middle, weak",
+      "rotationSeedingBalanced": "Equal groups — strongest spread across groups",
+      "rotationSeedingHint": {
+        "tiered": "The strongest 4 form group 1, the next 4 group 2, and so on.",
+        "balanced": "The strongest players are spread one per group, then the next ones, and so on — every group is equally strong. After round 1 the groups are rebuilt by result: strong, middle, weak."
+      },
+      "rotationSeedingLocked": "The first round is already generated — clear the schedule to change this."
     },
     "matchesTab": {
       "round": "Round",
@@ -368,7 +377,10 @@
       "groupPlain": "Group {{number}}",
       "groupStrongest": "Group {{number}} — strongest",
       "groupMiddle": "Group {{number}}",
-      "groupWeakest": "Group {{number}} — weakest"
+      "groupWeakest": "Group {{number}} — weakest",
+      "overall": "Overall",
+      "groupShort": "G{{number}}",
+      "balancedHint": "Groups are equally strong this round. Afterwards everyone is ranked across groups: places 1–{{size}} form the strongest group, the next {{size}} the next one, and so on."
     },
     "entrants": {
       "empty": "Nobody has entered yet."
@@ -399,7 +411,9 @@
         "step2": "For the first round players are seeded by rating: the strongest {{groupSize}} form group 1, the next {{groupSize}} group 2, and so on.",
         "step3": "Within a group everyone partners everyone else exactly once — {{fixtures}} games, after which each player has their own place in the group table.",
         "step4": "When every game of the round has a result, the top {{movers}} of each group move up and the bottom {{movers}} move down. The strongest group keeps its top {{movers}} and the weakest keeps its bottom {{movers}} — there is nowhere further to go.",
-        "step5": "After round {{rounds}} the strongest group’s table is the result: its winner wins the tournament, and the remaining groups fill the places below it."
+        "step5": "After round {{rounds}} the strongest group’s table is the result: its winner wins the tournament, and the remaining groups fill the places below it.",
+        "step2Balanced": "For the first round the groups are equally strong: the {{groups}} strongest players go one per group, then the next {{groups}}, and so on.",
+        "step4Balanced": "After round 1 everyone is ranked across groups — by place in their group, then wins, then point difference — and the best {{groupSize}} form the strongest group, the next {{groupSize}} the next one, and so on. From then on, the top {{movers}} of each group move up and the bottom {{movers}} move down after every round."
       },
       "servingTitle": "Serving",
       "serving": "Serve to the same player no more than once; a serve down the middle, between the players, does not count."

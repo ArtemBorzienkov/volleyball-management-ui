@@ -177,6 +177,8 @@ export interface OngoingCourt {
   toRound: number | null;
 }
 
+export type RotationSeeding = "tiered" | "balanced";
+
 export interface OngoingEventConfig {
   gamesPerPair: number;
   /** In fill order. A scheduled game's `court` is its 1-based position in this list. */
@@ -186,6 +188,8 @@ export interface OngoingEventConfig {
   groupCount: number;
   qualifiersPerGroup: number | null;
   rotationRounds: number;
+  /** fullRotation only: `tiered` (round 1 is a ladder already) or `balanced` (equal groups first). */
+  rotationSeeding: RotationSeeding;
   visibility: string;
   allowSoloRegistration: boolean;
   /** Pairs cannot register: everyone enters alone and the organiser forms the teams. */
@@ -261,6 +265,8 @@ export interface OngoingRotationStanding {
   pointsFor: number;
   pointsAgainst: number;
   pointsDiff: number;
+  /** A balanced round only: place across every group — it decides the player's group next round. */
+  overallPlace?: number;
 }
 
 export interface OngoingRotationGroup {
@@ -271,6 +277,8 @@ export interface OngoingRotationGroup {
 export interface OngoingRotationRound {
   round: number;
   isComplete: boolean;
+  /** Groups of equal strength (a balanced round 1): no up/down — the next round regroups by overall place. */
+  isBalanced: boolean;
   groups: OngoingRotationGroup[];
 }
 

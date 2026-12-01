@@ -73,6 +73,7 @@ const buildEvent = (over: Partial<OngoingEvent> = {}): OngoingEvent =>
       groupCount: 2,
       qualifiersPerGroup: null,
       rotationRounds: 2,
+      rotationSeeding: 'tiered',
       visibility: 'public',
       allowSoloRegistration: true,
     },
@@ -94,6 +95,7 @@ const buildEvent = (over: Partial<OngoingEvent> = {}): OngoingEvent =>
         {
           round: 1,
           isComplete: true,
+          isBalanced: false,
           groups: [
             { groupIndex: 0, standings: [standing('p1', 1, 3), standing('p2', 2, 1), standing('p3', 3, 1), standing('p4', 4, 1)] },
             { groupIndex: 1, standings: [standing('p5', 1, 3), standing('p6', 2, 1), standing('p7', 3, 1), standing('p8', 4, 1)] },
@@ -249,5 +251,63 @@ describe('OngoingRotationTab', () => {
     const headings = screen.getAllByText(/ongoing\.rotation\.round /).map((node) => node.textContent)
     expect(headings[0]).toContain('"round":2')
     expect(headings[1]).toContain('"round":1')
+  })
+})
+
+describe('OngoingRotationTab — a balanced first round', () => {
+  const balancedEvent = () => {
+    const event = buildEvent()
+    event.config = { ...event.config, rotationSeeding: 'balanced' }
+    const round = event.rotation!.rounds[0]
+    round.isBalanced = true
+    // Overall order across the two equal groups: winners first, then the runners-up, and so on.
+    const overall: Record<string, number> = { p1: 1, p5: 2, p2: 3, p6: 4, p3: 5, p7: 6, p4: 7, p8: 8 }
+    for (const group of round.groups) {
+      for (const row of group.standings) row.overallPlace = overall[row.player.id]
+    }
+    return event
+  }
+
+  // Equal groups: "strongest"/"weakest" would claim a ladder that does not exist yet.
+  it('names the groups plainly', () => {
+    render(<OngoingRotationTab event={balancedEvent()} />)
+
+    expect(screen.getByText('ongoing.rotation.groupPlain {"number":1}')).toBeInTheDocument()
+    expect(screen.getByText('ongoing.rotation.groupPlain {"number":2}')).toBeInTheDocument()
+    expect(screen.queryByText(/groupStrongest|groupWeakest/)).not.toBeInTheDocument()
+  })
+
+  it('explains how the next round is formed', () => {
+    render(<OngoingRotationTab event={balancedEvent()} />)
+
+    expect(screen.getByText('ongoing.rotation.balancedHint {"size":4}')).toBeInTheDocument()
+  })
+
+  it('shows each player’s overall place and the group they join next, not up/down arrows', () => {
+    render(<OngoingRotationTab event={balancedEvent()} />)
+
+    expect(screen.getAllByText('ongoing.rotation.overall')).toHaveLength(2)
+    // p6 is 4th overall, so joins group 1; p3 is 5th, so group 2.
+    const rowOf = (name: string) => screen.getAllByText(name).map((el) => el.closest('tr')).find(Boolean)!
+    expect(rowOf('P6').textContent).toContain('4')
+    expect(rowOf('P6').textContent).toContain('ongoing.rotation.groupShort {"number":1}')
+    expect(rowOf('P3').textContent).toContain('ongoing.rotation.groupShort {"number":2}')
+    expect(screen.queryByText(/movementHint/)).not.toBeInTheDocument()
+  })
+
+  it('does not say where anyone goes while the round is still being played', () => {
+    const event = balancedEvent()
+    event.rotation!.rounds[0].isComplete = false
+    render(<OngoingRotationTab event={event} />)
+
+    expect(screen.queryByText(/groupShort/)).not.toBeInTheDocument()
+  })
+
+  it('keeps the ladder names and arrows for a tiered round', () => {
+    render(<OngoingRotationTab event={buildEvent()} />)
+
+    expect(screen.queryByText('ongoing.rotation.overall')).not.toBeInTheDocument()
+    expect(screen.queryByText(/balancedHint/)).not.toBeInTheDocument()
+    expect(screen.getAllByText(/movementHint/).length).toBeGreaterThan(0)
   })
 })

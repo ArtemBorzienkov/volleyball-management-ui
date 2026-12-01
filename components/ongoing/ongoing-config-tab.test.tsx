@@ -44,6 +44,7 @@ const buildEvent = (
       groupCount: scheme === 'fullRotation' ? 2 : 1,
       qualifiersPerGroup: null,
       rotationRounds: 3,
+      rotationSeeding: 'tiered',
       visibility: 'public',
       allowSoloRegistration: allowSolo,
       ...configOverrides,
@@ -301,5 +302,56 @@ describe('OngoingConfigTab — courts', () => {
     fireEvent.change(screen.getAllByLabelText('ongoing.courts.labelFor')[1], { target: { value: '5' } })
 
     expect(screen.getByText('ongoing.config.save').closest('button')).toBeDisabled()
+  })
+})
+
+describe('OngoingConfigTab — first-round seeding', () => {
+  afterEach(() => vi.restoreAllMocks())
+
+  const stubFetch = () => {
+    const stub = vi.fn<(url: string, init?: RequestInit) => Promise<{ ok: boolean; json: () => Promise<object> }>>(
+      async () => ({ ok: true, json: async () => ({}) }),
+    )
+    vi.stubGlobal('fetch', stub)
+    return stub
+  }
+
+  it('offers the choice for a full rotation, set from the stored value', () => {
+    render(<OngoingConfigTab event={buildEvent('fullRotation', true, { rotationSeeding: 'balanced' })} />)
+
+    expect(screen.getByText('ongoing.config.rotationSeeding')).toBeInTheDocument()
+    // The hint follows the selected value, so it shows which one the control holds.
+    expect(screen.getByText('ongoing.config.rotationSeedingHint.balanced')).toBeInTheDocument()
+  })
+
+  it('is not offered for other formats', () => {
+    render(<OngoingConfigTab event={buildEvent('roundRobin', false)} />)
+
+    expect(screen.queryByText('ongoing.config.rotationSeeding')).not.toBeInTheDocument()
+  })
+
+  it('sends the seeding with the format', () => {
+    const fetchStub = stubFetch()
+    render(<OngoingConfigTab event={buildEvent('fullRotation', true, { rotationSeeding: 'balanced' })} />)
+
+    fireEvent.click(screen.getByText('ongoing.config.save'))
+
+    expect(JSON.parse(String(fetchStub.mock.calls[0][1]?.body)).rotationSeeding).toBe('balanced')
+  })
+
+  // Round 1 was formed one way; the API refuses the change, so the control says why up front.
+  it('is locked once round 1 is generated', () => {
+    const event = buildEvent('fullRotation', true)
+    event.rotation = { totalRounds: 3, currentRound: 1, isFinished: false, rounds: [], finalStandings: [] }
+    render(<OngoingConfigTab event={event} />)
+
+    expect(screen.getByText('ongoing.config.rotationSeedingLocked')).toBeInTheDocument()
+  })
+
+  it('shows the balanced wording of the rotation steps', () => {
+    render(<OngoingConfigTab event={buildEvent('fullRotation', true, { rotationSeeding: 'balanced' })} />)
+
+    expect(screen.getByText('ongoing.rules.fullRotation.step2Balanced')).toBeInTheDocument()
+    expect(screen.queryByText('ongoing.rules.fullRotation.step2')).not.toBeInTheDocument()
   })
 })

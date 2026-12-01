@@ -48,3 +48,16 @@ export function isSchemeStep(key: string): boolean {
 export function ruleTranslationKey(key: string): string {
   return `ongoing.rules.${key}`;
 }
+
+// Rules whose wording depends on how a full rotation's round 1 is formed. The key — and so whether
+// the organiser hid it — stays the same; only the text changes.
+const BALANCED_WORDING: Record<string, string> = {
+  "fullRotation.step2": "ongoing.rules.fullRotation.step2Balanced",
+  "fullRotation.step4": "ongoing.rules.fullRotation.step4Balanced",
+};
+
+/** The translation key holding a rule's wording for this tournament's settings. */
+export function ruleWordingKey(key: string, seeding: string | undefined): string {
+  if (seeding === "balanced" && BALANCED_WORDING[key]) return BALANCED_WORDING[key];
+  return ruleTranslationKey(key);
+}

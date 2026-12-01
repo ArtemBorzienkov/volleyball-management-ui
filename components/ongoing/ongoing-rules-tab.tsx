@@ -3,7 +3,7 @@
 import { useTranslation } from "react-i18next";
 import { Card, CardContent } from "@/components/ui/card";
 import { ROTATION_GROUP_SIZE } from "@/lib/ongoing-permissions";
-import { isSchemeStep, ruleTranslationKey, visibleRuleKeys } from "@/lib/ongoing-rules";
+import { isSchemeStep, ruleTranslationKey, ruleWordingKey, visibleRuleKeys } from "@/lib/ongoing-rules";
 import type { OngoingEvent } from "@/lib/types";
 
 interface OngoingRulesTabProps {
@@ -20,7 +20,8 @@ interface OngoingRulesTabProps {
  */
 export function OngoingRulesTab({ event }: OngoingRulesTabProps) {
   const { t } = useTranslation();
-  const { scheme, groupCount, qualifiersPerGroup, rotationRounds, gamesPerPair, hiddenRules } = event.config;
+  const { scheme, groupCount, qualifiersPerGroup, rotationRounds, rotationSeeding, gamesPerPair, hiddenRules } =
+    event.config;
 
   const visible = visibleRuleKeys(scheme, hiddenRules);
   const stepKeys = visible.filter(isSchemeStep);
@@ -56,7 +57,7 @@ export function OngoingRulesTab({ event }: OngoingRulesTabProps) {
             <ol className="flex list-decimal flex-col gap-2 pl-5 text-sm text-muted-foreground">
               {stepKeys.map((key) => (
                 <li key={key} suppressHydrationWarning>
-                  {t(ruleTranslationKey(key), values)}
+                  {t(ruleWordingKey(key, rotationSeeding), values)}
                 </li>
               ))}
             </ol>

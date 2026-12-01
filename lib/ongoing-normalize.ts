@@ -25,7 +25,10 @@ export type OlderOngoingOpenEvent = Older<
 export type OlderOngoingEvent = Omit<OngoingEvent, 'soloPlayers' | 'config' | 'games' | 'rotation'> &
   Partial<Pick<OngoingEvent, 'soloPlayers' | 'rotation'>> & {
     games: Array<Older<OngoingEvent['games'][number], 'groupIndex' | 'side1Players' | 'side2Players'>>
-    config: Omit<Older<OngoingEvent['config'], 'visibility' | 'allowSoloRegistration' | 'rotationRounds'>, 'courts'> & {
+    config: Omit<
+      Older<OngoingEvent['config'], 'visibility' | 'allowSoloRegistration' | 'rotationRounds' | 'rotationSeeding'>,
+      'courts'
+    > & {
       // A backend from before named courts sends a bare count of all-day courts.
       courts: OngoingEvent['config']['courts'] | number
     }
@@ -72,6 +75,8 @@ export function normalizeOngoingEvent(raw: OlderOngoingEvent): OngoingEvent {
       visibility: raw.config.visibility ?? 'public',
       allowSoloRegistration: raw.config.allowSoloRegistration ?? false,
       rotationRounds: raw.config.rotationRounds ?? 3,
+      // An API from before balanced seeding only ever built a tiered ladder.
+      rotationSeeding: raw.config.rotationSeeding ?? 'tiered',
       courts: courtsFrom(raw.config.courts),
     },
     soloPlayers: raw.soloPlayers ?? [],
@@ -83,6 +88,8 @@ export function normalizeOngoingEvent(raw: OlderOngoingEvent): OngoingEvent {
       side1Players: game.side1Players ?? [],
       side2Players: game.side2Players ?? [],
     })),
-    rotation: raw.rotation ?? null,
+    rotation: raw.rotation
+      ? { ...raw.rotation, rounds: raw.rotation.rounds.map((round) => ({ ...round, isBalanced: round.isBalanced ?? false })) }
+      : null,
   }
 }
