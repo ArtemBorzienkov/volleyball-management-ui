@@ -339,13 +339,52 @@ describe('OngoingConfigTab — first-round seeding', () => {
     expect(JSON.parse(String(fetchStub.mock.calls[0][1]?.body)).rotationSeeding).toBe('balanced')
   })
 
-  // Round 1 was formed one way; the API refuses the change, so the control says why up front.
-  it('is locked once round 1 is generated', () => {
+  const rotationGame = (id: string, points: [number, number] | null) => ({
+    id,
+    eventId: 'e1',
+    team1Id: null,
+    team2Id: null,
+    team1Points: points ? points[0] : null,
+    team2Points: points ? points[1] : null,
+    round: 1,
+    court: 1,
+    order: 0,
+    phase: 'rotation',
+    groupIndex: 0,
+    bracketRound: null,
+    bracketSlot: null,
+    thirdPlace: false,
+    side1Players: [],
+    side2Players: [],
+  })
+  const withRoundOne = (points: [number, number] | null) => {
     const event = buildEvent('fullRotation', true)
+    event.games = [rotationGame('g1', points)] as OngoingEvent['games']
     event.rotation = { totalRounds: 3, currentRound: 1, isFinished: false, rounds: [], finalStandings: [] }
-    render(<OngoingConfigTab event={event} />)
+    return event
+  }
+
+  // Nothing played yet: changing it just rebuilds round 1, so the control stays open.
+  it('stays editable while round 1 has no result', () => {
+    render(<OngoingConfigTab event={withRoundOne(null)} />)
+
+    expect(screen.queryByText('ongoing.config.rotationSeedingLocked')).not.toBeInTheDocument()
+  })
+
+  it('is locked once a result is recorded, and says why', () => {
+    render(<OngoingConfigTab event={withRoundOne([21, 15])} />)
 
     expect(screen.getByText('ongoing.config.rotationSeedingLocked')).toBeInTheDocument()
+  })
+
+  it('does not ask when the seeding is unchanged', () => {
+    stubFetch()
+    const confirm = vi.spyOn(window, 'confirm')
+    render(<OngoingConfigTab event={withRoundOne(null)} />)
+
+    fireEvent.click(screen.getByText('ongoing.config.save'))
+
+    expect(confirm).not.toHaveBeenCalled()
   })
 
   it('shows the balanced wording of the rotation steps', () => {

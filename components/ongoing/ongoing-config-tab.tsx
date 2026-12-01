@@ -115,6 +115,9 @@ export function OngoingConfigTab({ event }: OngoingConfigTabProps) {
   // After the first result only renames are safe — the API refuses anything else.
   const isCourtStructureLocked = hasRecordedResult(event);
   // Saving a structural change rebuilds an existing schedule, so the organiser is asked first.
+  // Round 1 is rebuilt the new way while nothing is played; after a result the API refuses the change.
+  const willRebuildRoundOne =
+    isFullRotation && rotationSeeding !== event.config.rotationSeeding && Boolean(event.rotation?.currentRound);
   const willRebuildSchedule =
     !isFullRotation &&
     event.games.some((game) => game.phase === "group") &&
@@ -257,11 +260,10 @@ export function OngoingConfigTab({ event }: OngoingConfigTabProps) {
                 ]}
               />
 
-              {/* Round 1 is already built one way once generated; the API refuses a change then. */}
               <RotationSeedingSelect
                 value={rotationSeeding}
                 onChange={setRotationSeeding}
-                disabled={Boolean(event.rotation?.currentRound)}
+                disabled={hasRecordedResult(event)}
               />
 
               <label className="flex flex-col gap-1 text-sm">
@@ -355,6 +357,7 @@ export function OngoingConfigTab({ event }: OngoingConfigTabProps) {
             className="self-start"
             onClick={() => {
               if (willRebuildSchedule && !window.confirm(t("ongoing.courts.rebuildConfirm"))) return;
+              if (willRebuildRoundOne && !window.confirm(t("ongoing.config.rotationSeedingRebuildConfirm"))) return;
               saveConfigMutation.mutate();
             }}
             disabled={saveConfigMutation.isPending || courtProblem !== null}

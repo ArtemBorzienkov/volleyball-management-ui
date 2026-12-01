@@ -172,7 +172,9 @@ create form and Config): **by strength** (strong, middle, weak groups from the s
 or **equal groups** (the strongest spread one per group). An equal-groups round
 (`isBalanced`) shows plain group names, no arrows, and an **Overall** column with the
 group each player joins next; the Rules tab switches steps 2 and 4 to the matching
-wording (`ruleWordingKey`). The choice locks once round 1 is generated.
+wording (`ruleWordingKey`). Changing the choice after round 1 is generated asks
+first, then rebuilds round 1 with the new grouping; it locks only once a result is
+recorded.
 
 **Forming teams from the pool** (solo-only tournaments and any event with a pool):
 "Form teams" opens the API's rating-based suggestion — strongest with weakest —

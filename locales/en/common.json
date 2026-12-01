@@ -288,7 +288,8 @@
         "tiered": "The strongest 4 form group 1, the next 4 group 2, and so on.",
         "balanced": "The strongest players are spread one per group, then the next ones, and so on — every group is equally strong. After round 1 the groups are rebuilt by result: strong, middle, weak."
       },
-      "rotationSeedingLocked": "The first round is already generated — clear the schedule to change this."
+      "rotationSeedingLocked": "A result is already recorded — how the first round is formed can no longer change.",
+      "rotationSeedingRebuildConfirm": "Changing this rebuilds the first round: new groups and new fixtures. Continue?"
     },
     "matchesTab": {
       "round": "Round",

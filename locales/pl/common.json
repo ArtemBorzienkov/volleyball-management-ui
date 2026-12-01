@@ -288,7 +288,8 @@
         "tiered": "Najsilniejszych 4 tworzy grupę 1, kolejnych 4 grupę 2 i tak dalej.",
         "balanced": "Najsilniejsi zawodnicy trafiają po jednym do każdej grupy, potem kolejni i tak dalej — wszystkie grupy są równe. Po pierwszej rundzie grupy są układane od nowa według wyników: silna, średnia, słaba."
       },
-      "rotationSeedingLocked": "Pierwsza runda jest już wygenerowana — aby to zmienić, wyczyść harmonogram."
+      "rotationSeedingLocked": "Jest już zapisany wynik — sposobu tworzenia pierwszej rundy nie można zmienić.",
+      "rotationSeedingRebuildConfirm": "Zmiana przebuduje pierwszą rundę: nowe grupy i nowe mecze. Kontynuować?"
     },
     "matchesTab": {
       "round": "Runda",
