@@ -144,6 +144,28 @@
       "team2": "Drużyna 2",
       "ratingChange": "Zmiana rankingu",
       "newRating": "Nowy ranking"
+    },
+    "headToHead": {
+      "title": "Bezpośrednie mecze",
+      "loading": "Ładowanie…",
+      "opponentLabel": "Przeciwko",
+      "partnerLabel": "Z partnerem",
+      "opponentNone": "Brak jeszcze meczów przeciwko komukolwiek.",
+      "partnerNone": "Brak jeszcze meczów z partnerem.",
+      "gamesCount_one": "{{count}} mecz",
+      "gamesCount_few": "{{count}} mecze",
+      "gamesCount_many": "{{count}} meczów",
+      "gamesCount_other": "{{count}} meczu",
+      "wins": "Wygrane",
+      "losses": "Przegrane",
+      "winRate": "Procent wygranych",
+      "summary": "Meczów: {{games}} · punkty {{pointsFor}}–{{pointsAgainst}}",
+      "draws_one": "{{count}} remis",
+      "draws_few": "{{count}} remisy",
+      "draws_many": "{{count}} remisów",
+      "draws_other": "{{count}} remisu",
+      "opponentStats": "Bilans przeciwko wybranemu rywalowi",
+      "partnerStats": "Bilans z wybranym partnerem"
     }
   },
   "common": {

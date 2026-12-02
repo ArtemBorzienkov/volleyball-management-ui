@@ -144,6 +144,28 @@
       "team2": "Каманда 2",
       "ratingChange": "Змена рэйтынгу",
       "newRating": "Новы рэйтынг"
+    },
+    "headToHead": {
+      "title": "Асабістыя сустрэчы",
+      "loading": "Загрузка…",
+      "opponentLabel": "Супраць суперніка",
+      "partnerLabel": "З напарнікам",
+      "opponentNone": "Яшчэ няма гульняў супраць кагосьці.",
+      "partnerNone": "Яшчэ няма гульняў з напарнікам.",
+      "gamesCount_one": "{{count}} гульня",
+      "gamesCount_few": "{{count}} гульні",
+      "gamesCount_many": "{{count}} гульняў",
+      "gamesCount_other": "{{count}} гульняў",
+      "wins": "Перамогі",
+      "losses": "Паразы",
+      "winRate": "Працэнт перамог",
+      "summary": "Гульняў: {{games}} · ачкі {{pointsFor}}–{{pointsAgainst}}",
+      "draws_one": "{{count}} нічыя",
+      "draws_few": "{{count}} нічыі",
+      "draws_many": "{{count}} нічыіх",
+      "draws_other": "{{count}} нічыіх",
+      "opponentStats": "Статыстыка супраць выбранага суперніка",
+      "partnerStats": "Статыстыка з выбраным напарнікам"
     }
   },
   "common": {

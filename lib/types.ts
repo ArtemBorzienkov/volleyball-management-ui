@@ -124,6 +124,23 @@ export interface PlayerGameRowTeam {
   points: number;
 }
 
+export interface PlayerRelationRecord {
+  games: number;
+  wins: number;
+  losses: number;
+  /** Equal points — neither side won. */
+  draws: number;
+  pointsFor: number;
+  pointsAgainst: number;
+}
+
+/** The profile player's record with one other player, alongside them and against them. */
+export interface PlayerRelation {
+  player: PlayerGameRowPlayer;
+  asPartner: PlayerRelationRecord;
+  asOpponent: PlayerRelationRecord;
+}
+
 export interface PlayerGameRow {
   gameId: string;
   date: string;

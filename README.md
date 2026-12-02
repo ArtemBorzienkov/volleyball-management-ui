@@ -256,6 +256,13 @@ collapsed to one point per tournament date) and, below it, an **infinite‑scrol
 table of every game the player played (`/games/player/:id`), oriented so the page
 player is always Team 1 / Player 1, with per‑game rating change and new rating.
 
+Between the two sits **Head to head** ([`player-head-to-head.tsx`](components/player-head-to-head.tsx),
+`/games/player/:id/relations`): pick an opponent to see the player's wins, losses and
+win rate against them, and pick a partner to see the same for games played together.
+Each select lists only players there is history with in that role, most games first,
+and starts on the first of them; names are masked as everywhere else. Points scored
+and conceded are shown under each record, and draws only when there are some.
+
 ### Legacy / hidden pages
 
 These routes still exist but their nav links are commented out in

@@ -144,6 +144,24 @@
       "team2": "Team 2",
       "ratingChange": "Rating change",
       "newRating": "New rating"
+    },
+    "headToHead": {
+      "title": "Head to head",
+      "loading": "Loading…",
+      "opponentLabel": "Against",
+      "partnerLabel": "With partner",
+      "opponentNone": "No games against anyone yet.",
+      "partnerNone": "No games with a partner yet.",
+      "gamesCount_one": "{{count}} game",
+      "gamesCount_other": "{{count}} games",
+      "wins": "Wins",
+      "losses": "Losses",
+      "winRate": "Win rate",
+      "summary": "{{games}} games · points {{pointsFor}}–{{pointsAgainst}}",
+      "draws_one": "{{count}} draw",
+      "draws_other": "{{count}} draws",
+      "opponentStats": "Record against the selected opponent",
+      "partnerStats": "Record with the selected partner"
     }
   },
   "common": {

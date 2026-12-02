@@ -144,6 +144,28 @@
       "team2": "Команда 2",
       "ratingChange": "Зміна рейтингу",
       "newRating": "Новий рейтинг"
+    },
+    "headToHead": {
+      "title": "Особисті зустрічі",
+      "loading": "Завантаження…",
+      "opponentLabel": "Проти суперника",
+      "partnerLabel": "З напарником",
+      "opponentNone": "Ще немає ігор проти когось.",
+      "partnerNone": "Ще немає ігор з напарником.",
+      "gamesCount_one": "{{count}} гра",
+      "gamesCount_few": "{{count}} гри",
+      "gamesCount_many": "{{count}} ігор",
+      "gamesCount_other": "{{count}} ігор",
+      "wins": "Перемоги",
+      "losses": "Поразки",
+      "winRate": "Відсоток перемог",
+      "summary": "Ігор: {{games}} · очки {{pointsFor}}–{{pointsAgainst}}",
+      "draws_one": "{{count}} нічия",
+      "draws_few": "{{count}} нічиї",
+      "draws_many": "{{count}} нічиїх",
+      "draws_other": "{{count}} нічиїх",
+      "opponentStats": "Статистика проти вибраного суперника",
+      "partnerStats": "Статистика з вибраним напарником"
     }
   },
   "common": {

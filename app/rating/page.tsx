@@ -38,6 +38,7 @@ import type {
   PlayerGamesResponse,
 } from '@/lib/types'
 import { playerDisplayName } from '@/lib/player-name'
+import { PlayerHeadToHead } from '@/components/player-head-to-head'
 
 const Loading = () => null
 
@@ -312,6 +313,8 @@ function RatingContent() {
           </CardContent>
         )}
       </Card>
+
+      {playerId && <PlayerHeadToHead playerId={playerId} />}
 
       <Card>
         <CardHeader>

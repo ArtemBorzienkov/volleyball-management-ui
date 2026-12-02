@@ -26,6 +26,7 @@ const API = {
   GET_BEST_TEAM_COMBINATIONS: `${process.env.NEXT_PUBLIC_HOST_URL}/rankings/best-team-combinations`,
   GET_PLAYER_RANK_HISTORY: (id: string) =>
     `${process.env.NEXT_PUBLIC_HOST_URL}/rankings/player-rank-history?playerId=${id}`,
+  GET_PLAYER_RELATIONS: (id: string) => `${process.env.NEXT_PUBLIC_HOST_URL}/games/player/${id}/relations`,
   GET_PLAYER_GAMES: (id: string, skip: number, take: number) =>
     `${process.env.NEXT_PUBLIC_HOST_URL}/games/player/${id}?skip=${skip}&take=${take}`,
   GET_ONGOING_EVENTS: `${process.env.NEXT_PUBLIC_HOST_URL}/ongoing`,
